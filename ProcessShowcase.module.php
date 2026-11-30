@@ -361,28 +361,30 @@ HTML;
 		}
 		$buttonSamples .= '</div>';
 		$paletteSamples .= $buttonSamples;
-		$paletteContexts = [
-			'Ordinary' => 'uk-padding-small',
-			'Default section' => 'uk-section uk-section-default uk-padding-small',
-			'Muted section' => 'uk-section uk-section-muted uk-padding-small',
-			'Primary section' => 'uk-section uk-section-primary uk-padding-small',
-			'Secondary section' => 'uk-section uk-section-secondary uk-padding-small',
-			'Muted tile' => 'uk-tile uk-tile-muted uk-padding-small',
-			'Primary tile' => 'uk-tile uk-tile-primary uk-padding-small',
-			'Secondary tile' => 'uk-tile uk-tile-secondary uk-padding-small',
-			'Primary section, preserve color' => 'uk-section uk-section-primary uk-preserve-color uk-padding-small',
-			'Secondary section, preserve color' => 'uk-section uk-section-secondary uk-preserve-color uk-padding-small',
-			'Primary tile, preserve color' => 'uk-tile uk-tile-primary uk-preserve-color uk-padding-small',
-			'Secondary tile, preserve color' => 'uk-tile uk-tile-secondary uk-preserve-color uk-padding-small',
+		$paletteGroups = [
+			'Sections' => [
+				'Default section' => 'uk-section uk-section-default',
+				'Muted section' => 'uk-section uk-section-muted',
+				'Primary section' => 'uk-section uk-section-primary',
+				'Secondary section' => 'uk-section uk-section-secondary',
+			],
+			'Tiles' => [
+				'Plain tile' => 'uk-tile',
+				'Muted tile' => 'uk-tile uk-tile-muted',
+				'Primary tile' => 'uk-tile uk-tile-primary',
+				'Secondary tile' => 'uk-tile uk-tile-secondary',
+			],
 		];
-		/* MP: Keep the contextual button state matrix readable at desktop widths. */
-		/* $paletteMarkup = '<div id="ShowcaseP2Palette" class="uk-grid-small uk-child-width-1-2@s uk-child-width-1-4@m" uk-grid>'; */
-		$paletteMarkup = '<div id="ShowcaseP2Palette" class="uk-grid-small uk-child-width-1-2@m" uk-grid>';
-		foreach ($paletteContexts as $contextLabel => $contextClasses) {
-			$displayClasses = implode(' ', array_diff(explode(' ', $contextClasses), ['uk-padding-small']));
-			$paletteMarkup .= '<div><div class="' . $contextClasses . '" aria-label="' .
-				$this->sanitizer->entities($contextLabel) . '"><div class="uk-text-small">' .
-				$this->sanitizer->entities($displayClasses) . '</div>' . $paletteSamples . '</div></div>';
+		$paletteMarkup = '<div id="ShowcaseP2Palette"><div class="uk-padding-small" aria-label="Ordinary"><div class="uk-text-small">' .
+			$this->_('Plain div (no section or tile classes)') . '</div>' . $paletteSamples . '</div>';
+		foreach ($paletteGroups as $groupLabel => $contexts) {
+			$paletteMarkup .= '<hr><h3 class="uk-margin-small">' . $this->_($groupLabel) . '</h3><div class="uk-grid-small uk-child-width-1-2@m" uk-grid>';
+			foreach ($contexts as $contextLabel => $contextClasses) {
+				$paletteMarkup .= '<div><div class="' . $contextClasses . ' uk-padding-small" aria-label="' .
+					$this->sanitizer->entities($contextLabel) . '"><div class="uk-text-small">' .
+					$this->sanitizer->entities($contextClasses) . '</div>' . $paletteSamples . '</div></div>';
+			}
+			$paletteMarkup .= '</div>';
 		}
 		$paletteMarkup .= '</div>';
 		$paletteCard = '<div id="Inputfield_p2_palette_comparison" class="uk-card uk-card-default uk-card-body uk-card-small uk-margin-bottom">' .
@@ -1616,8 +1618,8 @@ HTML;
 			$field = $this->requireModule(InputfieldCKEditor::class);
 			$field->attr('name', 'rich_ckeditor');
 			$field->label = $this->_('InputfieldCKEditor');
-			$field->description = $this->_('Extends InputfieldTextarea with CKEditor rich-text editing, including the wordcount plugin.');
-			$field->extraPlugins = array_merge((array) $field->extraPlugins, ['wordcount']);
+			$field->description = $this->_('Extends InputfieldTextarea with CKEditor rich-text editing.');
+			$field->toolbar .= "\nMaximize";
 			$assetPage = $this->getTestPage();
 			if ($assetPage) {
 				$field->set('hasPage', $assetPage); // provide page context required by rich-text asset plugins
